@@ -69,8 +69,8 @@ Use the same two conditions on every tab so people and animals cover the same wi
 
 | Check | Formula | Healthy |
 |---|---|---|
-| Clock was set | `=MIN(node1!$B$2:$B)` | a date in 2026, not year 2000 |
-| First and last row | `=MIN(node1!$B$2:$B)` and `=MAX(node1!$B$2:$B)` | the last row is near when you collected (a much earlier last row means the battery died) |
+| Clock was set | `=MIN(node1!$B$2:$B)` | a date in this year, not year 2000 |
+| First and last row | `=MIN(node1!$B$2:$B)` and `=MAX(node1!$B$2:$B)` | the last row is near when you collected (a much earlier last row means the battery died or flash storage filled) |
 | SYNC rows | `=COUNTIF(node1!$D$2:$D,"sync")` | 1 or more |
 | Restarts | in `node1!H3` type `=IF(G3<G2,1,0)`, fill down column H, then `=SUM(node1!H:H)` | 0. Column G (ms) only counts up; a drop means the node restarted |
 | Stuck sonar | `=IFERROR(ROWS(UNIQUE(FILTER(node1!$F$2:$F, node1!$D$2:$D="sonar"))),0)` | more than 1 (the same distance on every row means a stuck sensor) |
