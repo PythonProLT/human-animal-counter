@@ -1,0 +1,12 @@
+{
+  "humans": 70,
+  "forward": 34,
+  "backward": 36,
+  "animal_visits": 30,
+  "animal_visits_by_node": {
+    "node3": 13,
+    "node4": 17
+  },
+  "seed": 1,
+  "start": "2026-11-27 15:30:00"
+}

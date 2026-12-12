@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+results/
+results-*/
+.venv/
+node_modules/
+pxt_modules/
+built/
