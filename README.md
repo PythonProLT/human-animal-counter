@@ -26,6 +26,7 @@ The sonars count the people; the PIRs count people and animals together. **PIR t
 |---|---|
 | understand the idea and its limits | [docs/01-the-idea-and-method.md](docs/01-the-idea-and-method.md) |
 | buy the parts and wire them | [docs/02-parts-and-wiring.md](docs/02-parts-and-wiring.md) + [hardware/BOM.md](hardware/BOM.md) |
+| talk to the main micro:bit and watch the data live | [serial-terminal-mesh-logger](https://github.com/PythonProLT/serial-terminal-mesh-logger) |
 | print the box | [hardware/enclosure/](hardware/enclosure/) |
 | install the software and flash the micro:bits | [docs/03-software-setup.md](docs/03-software-setup.md) |
 | set up, bench-test and deploy the sensors | [docs/04-configure-and-deploy.md](docs/04-configure-and-deploy.md) |
@@ -55,6 +56,9 @@ data/mt-thom-2026-11/  real test recordings from the first trail tests (read its
 hardware/              parts list and the 3D-printable box (hardware/enclosure/)
 docs/                  step-by-step guides, command reference, original deployment manual (PDF), booklet
 ```
+
+A serial terminal that fits this project (offline, hides the mesh hop tags, live table and CSV per node) is a separate repository:
+[github.com/PythonProLT/serial-terminal-mesh-logger](https://github.com/PythonProLT/serial-terminal-mesh-logger).
 
 The micro:bit network code is **not** in this repository: it is the `radio-mesh` MakeCode extension at
 [github.com/PythonProLT/microbitRadioMesh](https://github.com/PythonProLT/microbitRadioMesh). You add it to MakeCode by that address

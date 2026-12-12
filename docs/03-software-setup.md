@@ -3,9 +3,9 @@
 ## What you need
 
 - A computer with **Chrome or Edge** (for MakeCode and for the serial terminal website).
-- A serial terminal at **115200 baud**: a Chrome serial terminal website, PuTTY or Tera Term on Windows, or
-  `screen` on a Mac. (The author used an offline copy of
-  [serialTerminal.com](https://www.serialterminal.com); any works.)
+- A serial terminal at **115200 baud**. Recommended: **https://github.com/PythonProLT/serial-terminal-mesh-logger** (a fork of serialTerminal.com that works offline in Chrome or Edge,
+  hides the mesh's `[node -> me: 2 hops via ...]` tags, and shows a live table and CSV download per node: see its README). Any other works: a Chrome serial
+  terminal website, PuTTY or Tera Term on Windows, or `screen` on a Mac.
 - A Google account, for the Google Sheet that does the counting (chapter 5).
 
 ## 1. Add the extension to MakeCode

@@ -131,7 +131,7 @@ def build():
     S += note("Switch every board <b>on before you bag it</b>: the switch is out of reach afterwards.")
     # ---------------- 3 software
     S += [P("3. Software setup", H1),
-          P("You need Chrome or Edge, a serial terminal at 115200 baud (a Chrome serial-terminal website, PuTTY or Tera Term on Windows, or <font face='Courier'>screen</font> on a Mac) "
+          P("You need Chrome or Edge, a serial terminal at 115200 baud (recommended: <font face='Courier'>github.com/PythonProLT/serial-terminal-mesh-logger</font>, which hides the mesh hop tags and shows a live table per node; or a Chrome serial-terminal website, PuTTY or Tera Term on Windows, or <font face='Courier'>screen</font> on a Mac) "
             "and a Google account for the counting sheet."),
           P("Add the extension to MakeCode", H2)]
     S += bullets(["Open makecode.microbit.org, choose <b>New Project</b>, click <b>Extensions</b>.",
