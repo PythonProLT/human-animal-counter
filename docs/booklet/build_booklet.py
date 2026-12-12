@@ -11,9 +11,16 @@ from reportlab.platypus import (BaseDocTemplate, Frame, Image, KeepTogether, Pag
 from reportlab.graphics.shapes import Drawing, Rect, String, Line, Circle, Polygon
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "Human-Animal-Counter-Booklet.pdf")
-INK, BLUE, ORANGE, RED, GREY = colors.HexColor("#1b2a3a"), colors.HexColor("#1f77b4"), colors.HexColor("#e07b00"), colors.HexColor("#c62828"), colors.HexColor("#6b7785")
-PALE = colors.HexColor("#eef3f8")
+# PRINT=1 python3 build_booklet.py  ->  Human-Animal-Counter-Booklet-print-greyscale.pdf (black, greys and white only)
+PRINT = os.environ.get("PRINT") == "1"
+OUT = os.path.join(HERE, "Human-Animal-Counter-Booklet-print-greyscale.pdf" if PRINT else "Human-Animal-Counter-Booklet.pdf")
+if PRINT:   # sonar = near-black, PIR = mid grey, plus different dash patterns, so nothing relies on colour
+    INK, BLUE, ORANGE, RED, GREY = (colors.HexColor(h) for h in ("#000000", "#111111", "#5a5a5a", "#000000", "#444444"))
+    PALE, NOTEBG, GRID, TRAIL = (colors.HexColor(h) for h in ("#ececec", "#f6f6f6", "#8a8a8a", "#c4c4c4"))
+else:
+    INK, BLUE, ORANGE, RED, GREY = colors.HexColor("#1b2a3a"), colors.HexColor("#1f77b4"), colors.HexColor("#e07b00"), colors.HexColor("#c62828"), colors.HexColor("#6b7785")
+    PALE, NOTEBG, GRID, TRAIL = (colors.HexColor(h) for h in ("#eef3f8", "#fff6e5", "#c8d1db", "#b08d57"))
+DASH_SONAR, DASH_PIR = ([1, 2], [6, 3]) if PRINT else ([2, 2], [2, 2])
 
 ss = getSampleStyleSheet()
 B = ParagraphStyle("B", parent=ss["Normal"], fontName="Helvetica", fontSize=10, leading=14, textColor=INK, spaceAfter=6)
@@ -33,14 +40,14 @@ def code(t): return Preformatted(t.strip("\n"), CODE)
 def table(rows, widths, head=True):
     data = [[Paragraph(str(c), CELLB if (head and r == 0) else CELL) for c in row] for r, row in enumerate(rows)]
     t = Table(data, colWidths=widths, repeatRows=1 if head else 0)
-    st = [("VALIGN", (0, 0), (-1, -1), "TOP"), ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#c8d1db")),
+    st = [("VALIGN", (0, 0), (-1, -1), "TOP"), ("GRID", (0, 0), (-1, -1), 0.4, GRID),
           ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]
     if head: st.append(("BACKGROUND", (0, 0), (-1, 0), PALE))
     t.setStyle(TableStyle(st))
     return [t, Spacer(1, 8)]
 def note(text, color=ORANGE):
     t = Table([[Paragraph(text, CELL)]], colWidths=[6.6 * inch])
-    t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fff6e5")), ("LINEBEFORE", (0, 0), (0, -1), 3, color),
+    t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), NOTEBG), ("LINEBEFORE", (0, 0), (0, -1), 3, color),
                            ("LEFTPADDING", (0, 0), (-1, -1), 8), ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
     return [t, Spacer(1, 8)]
 
@@ -48,16 +55,16 @@ def note(text, color=ORANGE):
 def trail_drawing():
     d = Drawing(6.6 * inch, 2.0 * inch)
     W = 6.6 * inch
-    d.add(Line(10, 70, W - 10, 70, strokeColor=colors.HexColor("#b08d57"), strokeWidth=10))
+    d.add(Line(10, 70, W - 10, 70, strokeColor=TRAIL, strokeWidth=10))
     d.add(String(W / 2 - 18, 52, "the trail", fontName="Helvetica-Oblique", fontSize=8, fillColor=GREY))
     def node(x, y, label, color):
         d.add(Rect(x - 26, y, 52, 24, fillColor=color, strokeColor=None, rx=4, ry=4))
         d.add(String(x, y + 8, label, textAnchor="middle", fontName="Helvetica-Bold", fontSize=8.5, fillColor=colors.white))
     node(110, 112, "sonar 1", BLUE); node(215, 112, "sonar 2", BLUE)
-    d.add(Line(110, 110, 110, 78, strokeColor=BLUE, strokeDashArray=[2, 2])); d.add(Line(215, 110, 215, 78, strokeColor=BLUE, strokeDashArray=[2, 2]))
+    d.add(Line(110, 110, 110, 78, strokeColor=BLUE, strokeDashArray=DASH_SONAR)); d.add(Line(215, 110, 215, 78, strokeColor=BLUE, strokeDashArray=DASH_SONAR))
     d.add(Line(112, 150, 213, 150, strokeColor=INK)); d.add(String(163, 154, "3 m (tape-measured)", textAnchor="middle", fontSize=8, fillColor=INK))
     node(150, 22, "PIR node", ORANGE); node(430, 22, "PIR node", ORANGE)
-    d.add(Line(150, 46, 150, 62, strokeColor=ORANGE, strokeDashArray=[2, 2])); d.add(Line(430, 46, 430, 62, strokeColor=ORANGE, strokeDashArray=[2, 2]))
+    d.add(Line(150, 46, 150, 62, strokeColor=ORANGE, strokeDashArray=DASH_PIR)); d.add(Line(430, 46, 430, 62, strokeColor=ORANGE, strokeDashArray=DASH_PIR))
     d.add(Rect(330, 112, 70, 24, fillColor=INK, strokeColor=None, rx=4, ry=4))
     d.add(String(365, 120, "main (USB)", textAnchor="middle", fontName="Helvetica-Bold", fontSize=8.5, fillColor=colors.white))
     d.add(String(365, 100, "your laptop", textAnchor="middle", fontSize=7.5, fillColor=GREY))
